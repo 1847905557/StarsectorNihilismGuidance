@@ -2,7 +2,7 @@ import { Node, mergeAttributes, type Editor, type Extensions } from '@tiptap/cor
 import Code from '@tiptap/extension-code';
 import CodeBlock from '@tiptap/extension-code-block';
 import Image from '@tiptap/extension-image';
-import { BulletList, ListItem, OrderedList } from '@tiptap/extension-list';
+import { BulletList, OrderedList } from '@tiptap/extension-list';
 import Link from '@tiptap/extension-link';
 import { TableKit } from '@tiptap/extension-table';
 import StarterKit from '@tiptap/starter-kit';
@@ -499,13 +499,11 @@ export const createEditorExtensions = (): Extensions => [
     codeBlock: false,
     code: false,
     link: false,
-    listItem: false,
     bulletList: false,
     orderedList: false,
     listKeymap: false,
     heading: { levels: [1, 2, 3, 4, 5, 6] },
   }),
-  ListItem,
   DevBulletList,
   DevOrderedList,
   DevLink.configure({ openOnClick: false }),

@@ -10,7 +10,7 @@ test('edits and saves through the actual page, middleware and HMR', async ({ pag
   await paragraph.fill('Changed by browser');
   await page.getByRole('button', { name: '提交', exact: true }).click();
   await expect(page.getByRole('button', { name: '编辑页面', exact: true })).toBeVisible();
-  await expect(page.locator('#content')).toContainText('Changed by browser');
+  await expect(page.locator('.vp-doc')).toContainText('Changed by browser');
   expect(await readFile(pagePath, 'utf8')).toContain('Changed by browser');
 });
 test('cancel preserves the source and requires confirmation for changed content', async ({ page }) => {
@@ -83,7 +83,7 @@ for (const viewport of [
       expect(alignmentButton!.x + alignmentButton!.width).toBeLessThanOrEqual(viewport.width);
       await page.getByRole('button', { name: '提交', exact: true }).click();
       await expect(page.getByRole('button', { name: '编辑页面', exact: true })).toBeVisible();
-      await expect(page.locator('#content th').first()).toHaveCSS('text-align', 'right');
+      await expect(page.locator('.vp-doc th').first()).toHaveCSS('text-align', 'right');
       await page.reload();
       await page.getByRole('button', { name: '编辑页面', exact: true }).click();
       await expect(page.locator('.dev-edit-surface th').first()).toHaveCSS('text-align', 'right');
@@ -116,7 +116,7 @@ test('navigation works after leaving the editor', async ({ page }) => {
   await page.getByRole('button', { name: '编辑页面', exact: true }).click();
   await page.getByRole('button', { name: '取消', exact: true }).click();
   await page.goto('./other.html');
-  await expect(page.locator('#content')).toContainText('Other page');
+  await expect(page.locator('.vp-doc')).toContainText('Other page');
   await expect(page.getByRole('button', { name: '编辑页面', exact: true })).toBeVisible();
 });
 

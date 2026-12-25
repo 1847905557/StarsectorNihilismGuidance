@@ -48,7 +48,7 @@ describe('normalizeEditableContent', () => {
   it('removes presentation nodes and restores editable code metadata', () => {
     const content = document.createElement('div');
     content.innerHTML = `
-      <h1><a class="header-anchor">#</a>标题</h1>
+      <h1><a class="header-anchor" href="#标题"><span>标题</span></a></h1>
       <div class="language-java line-numbers-mode">
         <pre><code><span class="line">one</span><span class="line highlighted">two</span><span class="line"></span></code></pre>
         <div class="line-numbers"><div class="line-number">1</div></div>
@@ -57,6 +57,7 @@ describe('normalizeEditableContent', () => {
     const normalized = normalizeEditableContent(content);
 
     expect(normalized).not.toContain('header-anchor');
+    expect(normalized).toContain('<h1>标题</h1>');
     expect(normalized).not.toContain('line-numbers');
     expect(normalized).toContain('data-language="java"');
     expect(normalized).toContain('data-highlight-lines="2"');

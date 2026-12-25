@@ -7,8 +7,9 @@ export const normalize = (text) => text.replace(/\r\n?/g, '\n');
 export const codeContent = (text) => normalize(text).replace(/\n+$/, '');
 /** @param {string} text */
 export function parseMarkdown(text) {
-  const lines = normalize(text).split('\n');
-  const tokens = markdown.parse(normalize(text), {});
+  const normalized = normalize(text);
+  const lines = normalized.split('\n');
+  const tokens = markdown.parse(normalized, {});
   const hidden = new Set();
   const fences = tokens.filter((token) => token.type === 'fence' || token.type === 'code_block');
   for (const token of fences)

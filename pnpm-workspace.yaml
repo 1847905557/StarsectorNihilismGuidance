@@ -1,5 +1,2 @@
 allowBuilds:
   '@parcel/watcher': true
-  esbuild: true
-minimumReleaseAgeExclude:
-  - prettier@3.10.1

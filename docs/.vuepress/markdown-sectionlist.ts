@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { Markdown } from 'vuepress/markdown';
-import type Token from 'markdown-it/lib/token.mjs';
+import type { Token } from 'markdown-it';
 
 /**
  * Derive chapter links from section headings and register their files for VuePress dependency updates.
@@ -45,7 +45,7 @@ export const sectionListPlugin = (md: Markdown, options?: { base?: string; docsD
     const items: { ordinal: number; title: string }[] = [];
     for (const dir of getSectionDirs(join(docsDir, `chapter${chapter}`))) {
       const readmePath = join(docsDir, `chapter${chapter}`, dir.name, 'README.md');
-      const importedFiles = (state.env.importedFiles ??= []) as string[];
+      const importedFiles = (state.env.importedFiles ??= []);
       if (!importedFiles.includes(readmePath)) importedFiles.push(readmePath);
       const title = readTitle(readmePath);
       if (title) items.push({ ordinal: dir.ordinal, title });

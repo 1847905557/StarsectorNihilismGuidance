@@ -61,7 +61,7 @@ beforeEach(async () => {
         }),
     ),
   );
-  document.body.innerHTML = '<main id="content"><h1>Original</h1></main><div id="host"></div>';
+  document.body.innerHTML = '<main class="vp-doc"><h1>Original</h1></main><div id="host"></div>';
   app = createApp(clientConfig.rootComponents![0]!);
   app.mount('#host');
   button('编辑页面').click();
@@ -128,7 +128,7 @@ describe('save and HMR ordering', () => {
     await respond({ ok: true, revision: 'old' });
 
     expect(editors[0]!.destroy).toHaveBeenCalledTimes(1);
-    expect(document.querySelector('#content')?.innerHTML).toBe('<h1>Original</h1>');
+    expect(document.querySelector('.vp-doc')?.innerHTML).toBe('<h1>Original</h1>');
     expect(vi.getTimerCount()).toBe(0);
   });
 

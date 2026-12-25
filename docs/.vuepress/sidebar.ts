@@ -3,7 +3,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { watch } from 'chokidar';
-import type { SidebarArrayOptions, SidebarGroupOptions } from '@vuepress/theme-default';
+import type { SidebarArrayOptions, SidebarItemOptions } from '@vuepress/theme-default';
 import type { PluginObject } from 'vuepress/core';
 
 const DOCS_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -63,18 +63,18 @@ const readTitle = (readmePath: string, kind: '章' | '节'): string | null => {
 };
 
 const discoverSidebar = (): SidebarArrayOptions => {
-  const chapterGroups: SidebarGroupOptions[] = [];
+  const chapterGroups: SidebarItemOptions[] = [];
 
   for (const chapter of getNumberedDirectories(DOCS_DIR, STAGE_PATTERN)) {
     const chapterTitle = readTitle(join(chapter.path, 'README.md'), '章');
 
     if (!chapterTitle) continue;
 
-    const children: string[] = [];
+    const items: string[] = [];
 
     for (const section of getNumberedDirectories(chapter.path, PHASE_PATTERN)) {
       if (readTitle(join(section.path, 'README.md'), '节')) {
-        children.push(`${section.name}/`);
+        items.push(`${section.name}/`);
       }
     }
 
@@ -82,9 +82,9 @@ const discoverSidebar = (): SidebarArrayOptions => {
     chapterGroups.push({
       text: chapterTitle,
       link: chapterLink,
-      prefix: chapterLink,
+      base: chapterLink,
       collapsible: true,
-      children,
+      items,
     });
   }
 

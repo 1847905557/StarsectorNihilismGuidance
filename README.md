@@ -28,7 +28,7 @@
 
 ## 本地开发
 
-文档站使用 Node.js `>=24.21.0` 和 pnpm `12.4.1`。Java fixture 使用 Java `17`。
+文档站使用 Node.js `>=24.24.0` 和 pnpm `12.30.1`。Java fixture 使用 Java `17`。
 
 在仓库根目录安装依赖并启动文档站：
 
@@ -50,8 +50,7 @@ pnpm test:tools
 Java fixture 编译需要本机安装 Starsector `0.98.5a-RC7` 和教程涉及的依赖 MOD。在本机 `tutorial-fixtures/gradle.properties` 中设置 `starsectorRoot`，指向包含 `starsector-core/` 的游戏安装目录；依赖库默认从其 `mods/` 读取，也可用 `starsectorModsRoot` 指定现有依赖库目录。
 
 ```powershell
-cd tutorial-fixtures
-gradle verifyTutorialFixtures
+.\tutorial-fixtures\gradlew.bat -p tutorial-fixtures verifyTutorialFixtures
 ```
 
 ## 构建与发布

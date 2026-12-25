@@ -1,5 +1,5 @@
 import { viteBundler } from '@vuepress/bundler-vite';
-import { defaultTheme } from '@vuepress/theme-default';
+import { defaultTheme, getEditLinkPattern } from '@vuepress/theme-default';
 import { defineUserConfig } from 'vuepress';
 
 import { spLinkPlugin } from './markdown-splink.js';
@@ -35,26 +35,23 @@ export default defineUserConfig({
         canonical: ({ path }) => new URL(path.slice(1), SITE_URL).href,
       },
     },
-    repo: REPO_URL,
-    repoLabel: 'GitHub 项目',
-    docsDir: 'docs',
-    navbarLabel: '主导航',
-    pageNavbarLabel: '页面导航',
+    socialLinks: [{ icon: 'github', link: REPO_URL, ariaLabel: 'GitHub 项目' }],
+    navMenuLabel: '主导航',
+    pagerLabel: '页面导航',
     navbar: [{ text: '首页', link: '/' }],
     sidebar: createSidebar(),
-    selectLanguageText: '选择语言',
-    selectLanguageAriaLabel: '选择语言',
-    editLinkText: '在 GitHub 上编辑此页',
-    lastUpdatedText: '上次更新',
+    langMenuLabel: '选择语言',
+    editLink: {
+      pattern: getEditLinkPattern({ repo: REPO_URL, dir: 'docs' }),
+      text: '在 GitHub 上编辑此页',
+    },
+    lastUpdated: { text: '上次更新' },
     contributorsText: '贡献者',
     tip: '提示',
     warning: '注意',
-    notFound: ['页面不存在'],
-    backToHome: '返回首页',
-    openInNewWindow: '在新窗口中打开',
-    toggleColorMode: '切换颜色模式',
-    toggleSidebar: '切换侧边栏',
-    prev: '上一页',
-    next: '下一页',
+    notFound: { quote: '页面不存在', linkText: '返回首页' },
+    darkModeSwitchLabel: '切换颜色模式',
+    sidebarMenuLabel: '切换侧边栏',
+    docFooter: { prev: '上一页', next: '下一页' },
   }),
 });

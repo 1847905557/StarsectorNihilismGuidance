@@ -114,13 +114,13 @@ const DevEditButton = defineComponent({
     const enterEditMode = () => {
       const filePath = currentPage().filePathRelative;
       const revision = currentPage().devEditRevision;
-      const content = document.querySelector<HTMLElement>('#content');
+      const content = document.querySelector<HTMLElement>('.vp-doc');
       if (!filePath || !revision) {
         status.value = '该页面缺少可编辑源文件或源版本';
         return;
       }
       if (!content) {
-        status.value = '页面缺少 #content 正文容器';
+        status.value = '页面缺少 .vp-doc 正文容器';
         return;
       }
       contentElement = content;

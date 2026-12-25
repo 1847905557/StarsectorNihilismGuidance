@@ -19,15 +19,17 @@ starsectorRoot=<你的 Starsector 安装根目录>
 
 `starsectorRoot` 提供当前版本的核心 JAR。依赖库默认从该游戏根下的 `mods/` 读取；设置 `starsectorModsRoot` 时，从明确指定的目录读取相同的依赖库。
 
+在仓库根目录使用 Gradle Wrapper 执行验证：
+
 ```powershell
-gradle compileAllFixtures
-gradle validateShaders
-gradle verifyTutorialFixtures
+.\tutorial-fixtures\gradlew.bat -p tutorial-fixtures compileAllFixtures
+.\tutorial-fixtures\gradlew.bat -p tutorial-fixtures validateShaders
+.\tutorial-fixtures\gradlew.bat -p tutorial-fixtures verifyTutorialFixtures
 ```
 
 Java 单元按 `build.gradle` 的 `javaUnitIds` 使用独立 source set。shader 单元按 `shaderUnitIds` 在自己的资源目录中保存 `.vert`、`.frag` 和接入代码。执行编译或 shader 校验前会先运行页面与 fixture 契约检查。
 
 ```powershell
 pnpm check:fixtures
-gradle checkFixtureContracts
+.\tutorial-fixtures\gradlew.bat -p tutorial-fixtures checkFixtureContracts
 ```

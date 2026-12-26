@@ -28,7 +28,7 @@
 
 ## 本地开发
 
-文档站使用 Node.js `>=24.24.0` 和 pnpm `12.30.1`。Java fixture 使用 Java `17`。
+文档站使用 Node.js `^26.15.1` 和 pnpm `12.30.1`。Java fixture 使用 Java `17`。
 
 在仓库根目录安装依赖并启动文档站：
 

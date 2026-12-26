@@ -17,7 +17,7 @@
 - Markdown-it
 - Node.js 工具与内置测试
 - Gradle + Java 17
-- Node.js 与 pnpm 的要求由 `package.json` 声明，CI 的 Node.js 主版本由 `.node-version` 指定。
+- Node.js 与 pnpm 的要求由 `package.json` 声明，CI 的 Node.js 版本由 `.node-version` 指定。
 
 ## 宏观层级
 
